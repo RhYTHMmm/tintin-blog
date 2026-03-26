@@ -1,0 +1,68 @@
+---
+import Layout from '../components/Layout.astro';
+const services = [
+  {
+    icon: '🤖',
+    title: 'AI Integration',
+    desc: 'Enterprise AI model integration, automation, and custom LLM solutions.',
+  },
+  {
+    icon: '💻',
+    title: 'Custom Software Development',
+    desc: 'Full-stack development with React, Node.js, and modern frameworks.',
+  },
+  {
+    icon: '☁️',
+    title: 'Cloud & DevOps',
+    desc: 'Cloud architecture, deployment, scaling, and performance optimization.',
+  },
+  {
+    icon: '⚡',
+    title: 'Performance Optimization',
+    desc: 'Speed, UX, and infrastructure improvements for web applications.',
+  },
+  {
+    icon: '🔒',
+    title: 'Security & Compliance',
+    desc: 'Secure coding, penetration testing, and system hardening.',
+  },
+  {
+    icon: '📈',
+    title: 'Digital Transformation',
+    desc: 'End-to-end business automation and digital strategy.',
+  },
+];
+---
+
+<Layout title="Services">
+  <section class="py-20 max-w-6xl mx-auto px-6">
+    <h1 class="text-4xl font-bold mb-12 text-center">Our Services</h1>
+    <div class="grid md:grid-cols-3 gap-8">
+      {
+        services.map((s, i) => (
+          <div
+            class="bg-white p-8 rounded-xl shadow animate-fade-up"
+            style={`animation-delay: ${i * 0.15}s`}
+          >
+            <div class="text-4xl mb-4">{s.icon}</div>
+            <h3 class="text-xl font-bold mb-2">{s.title}</h3>
+            <p class="text-gray-600">{s.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .animate-fade-up {
+    animation: fadeUp 0.7s forwards;
+    opacity: 0;
+  }
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

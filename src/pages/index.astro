@@ -1,11 +1,72 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from '../components/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const res = await fetch(
+  'https://wordpress-1562921-6264498.cloudwaysapps.com/wp-json/wp/v2/pages?slug=home-section',
+);
+const data = await res.json();
+const page = data[0];
+const acf = page?.acf || {};
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Home">
+  <section
+    class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-24 text-center"
+  >
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-fade-in">
+      {acf.hero_title}
+    </h1>
+    <p class="text-lg mb-6 animate-fade-in-delay">{acf.hero_subtitle}</p>
+    <a
+      href="/contact"
+      class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100"
+      >{acf.hero_button_text}</a
+    >
+  </section>
+
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-12">Our Services</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {
+          acf.services.map((s, i) => (
+            <div
+              class="bg-white p-6 rounded-xl shadow animate-fade-up"
+              style={`animation-delay: ${i * 0.2}s`}
+            >
+              <div class="text-4xl mb-3">{s.service_icon}</div>
+              <h3 class="text-xl font-bold mb-2">{s.service_title}</h3>
+              <p class="text-gray-600">{s.service_desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .animate-fade-in {
+    animation: fadeIn 1s forwards;
+    opacity: 0;
+  }
+  .animate-fade-in-delay {
+    animation: fadeIn 1s 0.3s forwards;
+    opacity: 0;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.8s forwards;
+    opacity: 0;
+  }
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

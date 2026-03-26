@@ -1,0 +1,37 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout title="Contact Us">
+  <section class="py-20 max-w-4xl mx-auto px-6">
+    <h1 class="text-4xl font-bold mb-8 text-center">Contact Us</h1>
+    <form class="bg-white p-8 rounded-xl shadow">
+      <div class="mb-4">
+        <label class="block mb-2 font-medium">Name</label>
+        <input
+          type="text"
+          class="w-full border p-3 rounded"
+          placeholder="Your name"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-2 font-medium">Email</label>
+        <input
+          type="email"
+          class="w-full border p-3 rounded"
+          placeholder="Email"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-2 font-medium">Message</label>
+        <textarea
+          class="w-full border p-3 rounded h-32"
+          placeholder="Your message"></textarea>
+      </div>
+      <button
+        class="bg-blue-700 text-white px-6 py-3 rounded w-full hover:bg-blue-800"
+        >Send Message</button
+      >
+    </form>
+  </section>
+</Layout>
